@@ -136,7 +136,7 @@ El desglose de tareas, recorrido inicial y criterios de cierre de la primera cla
 
 ## Observaciones de integración pendientes
 
-- El jugador ya consulta la acción `correr` de InputMap (Ctrl); menú, HUD y README usan el mismo control.
+- El jugador consulta `correr` de InputMap (Shift) y `dash` (C); menú, HUD y README muestran esos mismos controles.
 - La arena actual llama “sala” a los seis tramos, aunque los datos se llaman oleadas y todos reutilizan la misma escena. La conversión a cuatro salas debe reflejarse en datos, estado y HUD, no solo en etiquetas.
 - `upgrade_card.tscn` existe, pero antes de reutilizarlo hay que inspeccionar su estructura y decidir qué datos expone para la selección.
 - Se retiró el prototipo de batalla 3D (`arena_batalla`, `jugador_batalla`, `enemigo_batalla`, `proyectil_batalla`) porque no tenía referencias desde el flujo principal. También se retiró `escenas/control.tscn`, una plantilla vacía sin referencias. Los assets compartidos y las escenas del equipo se conservan.

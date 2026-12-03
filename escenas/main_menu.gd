@@ -50,7 +50,7 @@ func _on_play_pressed() -> void:
 func _on_controls_pressed() -> void:
 	_mostrar_info(
 		"CONTROLES",
-		"MOVERSE  ·  WASD / FLECHAS\nCORRER  ·  CTRL\nDISPARAR  ·  ESPACIO\nESQUIVAR  ·  SHIFT\nPAUSA  ·  ESC",
+		"MOVERSE  ·  WASD / FLECHAS\nCORRER  ·  SHIFT\nDISPARAR  ·  ESPACIO\nATAQUE DE ÁREA  ·  Q (RECARGA 7 s)\nSÚPER  ·  E (CARGA AL ELIMINAR)\nDASH  ·  C\nPAUSA  ·  ESC",
 		controls_button
 	)
 

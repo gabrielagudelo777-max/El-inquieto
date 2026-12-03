@@ -11,11 +11,11 @@ Videojuego arcade para PC desarrollado con Godot 4.7.2. La partida activa es una
 ## Diseño y controles previstos
 
 - Cámara que sigue al personaje en una arena 2D isométrica.
-- Movimiento: WASD o flechas; Ctrl corre.
+- Movimiento: WASD o flechas; Shift corre.
 - Disparar: Espacio.
 - Ataque de área: Q (recarga de 7 segundos).
 - Súper: E (se carga al derrotar enemigos; estalla alrededor del jugador y lo potencia durante 5 segundos).
-- Dash: Shift.
+- Dash: C.
 - Pausa: Esc.
 
 El flujo jugable actual usa seis oleadas en una misma arena. El vertical slice planificado migrará a cuatro salas y tres elecciones de mejora antes del jefe final; esa migración todavía no está implementada.

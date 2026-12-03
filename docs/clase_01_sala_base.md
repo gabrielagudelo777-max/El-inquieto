@@ -11,7 +11,7 @@ La clase no busca rehacer lo que ya está en el repositorio. Primero comprobamos
 1. `project.godot` usa Godot 4.7.2 y establece `escenas/main_menu.tscn` como escena de inicio.
 2. El botón de iniciar del menú lleva a `main.tscn`, que instancia `juan/arena_isometrica.tscn`.
 3. `juan/arena_isometrica.gd` crea el jugador, la cámara, la arena y las paredes. El perímetro tiene colisión; el jugador también limita su posición al área jugable.
-4. `juan/jugador_isometrico.gd` mueve al personaje con WASD/flechas, corre con Shift, activa el dash con C y dispara con Espacio. La cámara es hija del jugador y sigue su posición.
+4. `juan/jugador_isometrico.gd` mueve al personaje con WASD/flechas, corre con Shift, activa el dash con M y dispara con Espacio. La cámara es hija del jugador y sigue su posición.
 5. `juan/director_campana.gd` ya mantiene estados y avanza de una configuración a otra: `MENU`, `INTRO`, `COMBATE`, `INTERMISION`, `PAUSA`, `DERROTA` y `VICTORIA`, además de la presentación del jefe.
 6. El avance actual está modelado como seis oleadas en la misma arena. Todavía no es la campaña de cuatro salas del *vertical slice*.
 
@@ -31,7 +31,7 @@ En la prueba manual dentro de Godot se observó:
 
 La esquiva todavía se siente como un salto y se revisará en el siguiente ajuste de control, separando la animación del balance de velocidad. No se cambió su duración ni su enfriamiento en este paso.
 
-Después de esa prueba se reasignaron los controles: Shift corre y C activa el dash. Los puntos anteriores de este apartado describen la prueba que hizo Jhon antes de la reasignación.
+Después de esa prueba se reasignaron los controles: Shift corre y M activa el dash. Los puntos anteriores de este apartado describen las pruebas anteriores a la reasignación.
 
 ## Responsabilidad de Jhon
 

@@ -184,10 +184,6 @@ func _color_de_mejora(base: Color) -> Color:
 	return base
 
 
-func _nombre_tipo_enemigo() -> String:
-	return "NORMAL"
-
-
 func _aplicar_mejora_dano(_multiplicador: float) -> void:
 	pass
 
@@ -223,18 +219,3 @@ func _crear_apariencia() -> void:
 	_sprite.scale = Vector2(0.82, 0.82)
 	_sprite.modulate = _color_de_mejora(Color.WHITE)
 	add_child(_sprite)
-	if _tipo_mejora >= 0:
-		var etiqueta := Label.new()
-		etiqueta.name = "EtiquetaHabilidad"
-		etiqueta.position = Vector2(-82, -132)
-		etiqueta.size = Vector2(164, 24)
-		etiqueta.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		etiqueta.add_theme_font_size_override("font_size", 13)
-		etiqueta.add_theme_color_override("font_color", Color.WHITE)
-		etiqueta.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.9))
-		etiqueta.add_theme_constant_override("shadow_offset_x", 2)
-		etiqueta.add_theme_constant_override("shadow_offset_y", 2)
-		var rasgos := ["RAPIDEZ +22%", "DAÑO +35%", "VIDA +2", "ALCANCE +25%", "4 PODERES MEJORADOS"]
-		etiqueta.text = "JEFE · " + rasgos[4] if _tipo_mejora == 4 else "%s · %s" % [_nombre_tipo_enemigo(), rasgos[_tipo_mejora]]
-		etiqueta.z_index = 5
-		add_child(etiqueta)

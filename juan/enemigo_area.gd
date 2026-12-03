@@ -109,10 +109,6 @@ func _aplicar_mejora_alcance(multiplicador: float) -> void:
 	_radio_ataque *= multiplicador
 
 
-func _nombre_tipo_enemigo() -> String:
-	return "AREA"
-
-
 func _cancelar_ataque() -> void:
 	if is_instance_valid(_aviso):
 		_aviso.queue_free()

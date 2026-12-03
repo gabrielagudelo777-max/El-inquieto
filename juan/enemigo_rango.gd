@@ -31,10 +31,6 @@ func _aplicar_mejora_alcance(multiplicador: float) -> void:
 	velocidad_proyectil_rango *= 1.08
 
 
-func _nombre_tipo_enemigo() -> String:
-	return "RANGO"
-
-
 func _ready() -> void:
 	super._ready()
 	if is_instance_valid(_sprite):

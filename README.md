@@ -13,6 +13,8 @@ Videojuego arcade para PC desarrollado con Godot 4.7.2. La partida activa es una
 - Cámara que sigue al personaje en una arena 2D isométrica.
 - Movimiento: WASD o flechas; Ctrl corre.
 - Disparar: Espacio.
+- Ataque de área: Q (recarga de 7 segundos).
+- Súper: E (se carga al derrotar enemigos; estalla alrededor del jugador y lo potencia durante 5 segundos).
 - Dash: Shift.
 - Pausa: Esc.
 

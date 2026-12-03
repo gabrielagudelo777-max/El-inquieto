@@ -31,6 +31,15 @@ El jefe combina contacto y dos patrones de misil alternos. El misil teledirigido
 
 Estos son valores de dificultad alta para la siguiente revisión jugable, no un balance final. La duración y la dificultad efectiva dependen del tamaño real de la arena, el daño del jugador y el comportamiento del dash; se ajustarán después de jugar la versión integrada.
 
+## Habilidades del jugador
+
+| Control | Habilidad | Efecto |
+|---|---|---|
+| Q | Estallido rúnico | Daño de 5 en un radio de 270; recarga de 7 s. |
+| E | Súper: Furia del Inquieto | Se carga al derrotar enemigos (8 % por enemigo y 20 % al derrotar al jefe); al activarlo, causa 15 de daño en radio de 390 y durante 5 s otorga invulnerabilidad, 35 % más velocidad, reduce el intervalo de disparo al 45 % y triplica el daño por proyectil. |
+
+El HUD indica la recarga de Q y el porcentaje de carga o tiempo activo de E. La pantalla de inicio enumera ambos controles.
+
 ## Responsabilidad de Juan
 
 - Director de estados y progresión de campaña.

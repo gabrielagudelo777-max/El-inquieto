@@ -93,7 +93,7 @@ func _actualizar_estado(nuevo: int) -> void:
 		DirectorCampana.Estado.MENU:
 			lbl_sello.text = "DESCENSO A LA ARENA"
 			lbl_titulo.text = "EL INQUIETO"
-			lbl_detalle.text = "ASALTO ARCADE\n\nSobrevive a las formaciones. Muévete, dispara y encuentra el momento para esquivar.\n\nWASD / FLECHAS  ·  MOVER\nESPACIO  ·  DISPARAR\nCTRL  ·  CORRER     SHIFT  ·  ESQUIVAR\nESC  ·  PAUSA"
+			lbl_detalle.text = "ASALTO ARCADE\n\nSobrevive a las formaciones. Muévete, dispara y encuentra el momento para esquivar.\n\nWASD / FLECHAS  ·  MOVER\nESPACIO  ·  DISPARAR\nQ  ·  ATAQUE DE ÁREA (RECARGA)\nE  ·  SÚPER (CARGA AL ELIMINAR)\nCTRL  ·  CORRER     SHIFT  ·  ESQUIVAR\nESC  ·  PAUSA"
 			btn_principal.text = "INICIAR CAMPAÑA"
 		DirectorCampana.Estado.INTRO:
 			mostrar_overlay = false

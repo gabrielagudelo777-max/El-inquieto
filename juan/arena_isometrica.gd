@@ -54,10 +54,14 @@ var _puntaje: Label
 var _tiempo_hud: Label
 var _amenazas: Label
 var _vidas: Label
+var _texto_area: Label
+var _texto_super: Label
 var _texto_integridad: Label
 var _zona: Label
 var _oleada: Label
 var _integridad: ProgressBar
+var _barra_area: ProgressBar
+var _barra_super: ProgressBar
 var _luz_nucleo: PointLight2D
 var _aro_nucleo: Node2D
 var _textura_luz: Texture2D
@@ -450,6 +454,7 @@ func _crear_jugador() -> void:
 	_jugador.name = "VigiaCarmesi"
 	_jugador.position = Vector2(0, 210)
 	_jugador.connect("integridad_cambiada", Callable(self, "_actualizar_integridad"))
+	_jugador.connect("habilidades_cambiadas", Callable(self, "_al_cambiar_habilidades"))
 	_entidades.add_child(_jugador)
 
 
@@ -480,6 +485,11 @@ func _al_morir_jugador() -> void:
 		_jugador.call("reaparecer")
 
 func _iniciar_oleada(indice: int, configuracion: OleadaConfig) -> void:
+	if indice == 1 and is_instance_valid(_jugador):
+		if bool(_jugador.get("_muerto")):
+			_jugador.call("reaparecer")
+		_jugador.call("reiniciar_habilidades")
+
 	if _mejora_aplicada and is_instance_valid(_jugador):
 		_jugador.call("limpiar_mejora_temporal")
 		_mejora_aplicada = false
@@ -654,22 +664,48 @@ func _crear_hud() -> void:
 	_amenazas.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	_vidas = _crear_texto(capa, "VIDAS  %02d" % _director.vidas, Rect2(1040, 53, 190, 18), 9, bronce)
 	_vidas.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	_texto_area = _crear_texto(capa, "Q  ÁREA  LISTO", Rect2(768, 648, 220, 20), 10, oro)
+	_barra_area = _crear_barra_hud(capa, Vector2(768, 674), Vector2(220, 9), Color(0.95, 0.42, 0.16))
+	_barra_area.max_value = 100.0
+	_barra_area.value = 100.0
+	_texto_super = _crear_texto(capa, "E  SÚPER  00%", Rect2(1012, 648, 236, 20), 10, bronce)
+	_texto_super.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	_barra_super = _crear_barra_hud(capa, Vector2(1012, 674), Vector2(236, 9), Color(0.95, 0.72, 0.24))
+	_barra_super.max_value = 100.0
+	_barra_super.value = 0.0
 	_texto_integridad = _crear_texto(capa, "VITALIDAD  100 / 100", Rect2(32, 648, 280, 20), 10, marfil)
-	_integridad = ProgressBar.new()
-	_integridad.position = Vector2(32, 674)
-	_integridad.size = Vector2(280, 9)
+	_integridad = _crear_barra_hud(capa, Vector2(32, 674), Vector2(280, 9), Color(0.72, 0.27, 0.17))
 	_integridad.max_value = 100.0
 	_integridad.value = 100.0
-	_integridad.show_percentage = false
+	if is_instance_valid(_jugador):
+		var estado: Dictionary = _jugador.call("obtener_estado_habilidades")
+		_al_cambiar_habilidades(
+			float(estado["recarga_area"]),
+			float(estado["carga_super"]),
+			float(estado["tiempo_super"])
+		)
+
+
+func _crear_barra_hud(
+	parent: Node,
+	posicion: Vector2,
+	tamano: Vector2,
+	color_relleno: Color
+) -> ProgressBar:
+	var barra := ProgressBar.new()
+	barra.position = posicion
+	barra.size = tamano
+	barra.show_percentage = false
 	var fondo_barra := StyleBoxFlat.new()
 	fondo_barra.bg_color = Color(0.045, 0.025, 0.029, 0.92)
 	fondo_barra.set_corner_radius_all(2)
-	_integridad.add_theme_stylebox_override("background", fondo_barra)
+	barra.add_theme_stylebox_override("background", fondo_barra)
 	var relleno := StyleBoxFlat.new()
-	relleno.bg_color = Color(0.72, 0.27, 0.17)
+	relleno.bg_color = color_relleno
 	relleno.set_corner_radius_all(2)
-	_integridad.add_theme_stylebox_override("fill", relleno)
-	capa.add_child(_integridad)
+	barra.add_theme_stylebox_override("fill", relleno)
+	parent.add_child(barra)
+	return barra
 
 
 func _crear_divisor_hud(parent: Node, desde: Vector2, hasta: Vector2) -> void:
@@ -803,6 +839,42 @@ func _actualizar_hud() -> void:
 		_integridad.value = actual
 		if is_instance_valid(_texto_integridad):
 			_texto_integridad.text = "VITALIDAD  %03d / %03d" % [roundi(actual), roundi(maxima)]
+
+
+func _al_cambiar_habilidades(
+	recarga_area: float,
+	carga_super: float,
+	tiempo_super: float
+) -> void:
+	if not is_instance_valid(_jugador):
+		return
+
+	var estado: Dictionary = _jugador.call("obtener_estado_habilidades")
+	var max_recarga := maxf(float(estado.get("max_recarga_area", 7.0)), 0.01)
+	var max_carga := maxf(float(estado.get("max_carga_super", 100.0)), 0.01)
+	var duracion_super := maxf(float(estado.get("duracion_super", 5.0)), 0.01)
+	var oro := Color(0.88, 0.69, 0.46)
+	var bronce := Color(0.72, 0.55, 0.42)
+	var activo := Color(1.0, 0.86, 0.42)
+
+	if is_instance_valid(_texto_area):
+		var area_lista := recarga_area <= 0.0
+		_texto_area.text = "Q  ÁREA  LISTO" if area_lista else "Q  ÁREA  %.1f s" % recarga_area
+		_texto_area.add_theme_color_override("font_color", oro if area_lista else bronce)
+	if is_instance_valid(_barra_area):
+		_barra_area.value = clampf((1.0 - recarga_area / max_recarga) * 100.0, 0.0, 100.0)
+
+	if is_instance_valid(_texto_super) and is_instance_valid(_barra_super):
+		if tiempo_super > 0.0:
+			_texto_super.text = "E  SÚPER  ACTIVO %.1f s" % tiempo_super
+			_texto_super.add_theme_color_override("font_color", activo)
+			_barra_super.value = clampf(tiempo_super / duracion_super * 100.0, 0.0, 100.0)
+		else:
+			var porcentaje := roundi(carga_super / max_carga * 100.0)
+			var super_listo := porcentaje >= 100
+			_texto_super.text = "E  SÚPER  LISTO" if super_listo else "E  SÚPER  %02d%%" % porcentaje
+			_texto_super.add_theme_color_override("font_color", oro if super_listo else bronce)
+			_barra_super.value = clampf(carga_super / max_carga * 100.0, 0.0, 100.0)
 
 
 func _actualizar_integridad(actual: float) -> void:

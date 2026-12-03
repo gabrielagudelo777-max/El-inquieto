@@ -131,6 +131,8 @@ func recibir_dano(cantidad: int = 1) -> void:
 	destello.tween_property(self, "modulate", Color.WHITE, 0.12)
 	if integridad <= 0:
 		_derrotado = true
+		if is_instance_valid(_jugador) and _jugador.has_method("cargar_super"):
+			_jugador.call("cargar_super", 20.0 if _es_jefe else 8.0)
 		if is_instance_valid(_director) and _cuenta_para_oleada:
 			_director.registrar_enemigo_derrotado(_puntos, _es_jefe)
 		queue_free()

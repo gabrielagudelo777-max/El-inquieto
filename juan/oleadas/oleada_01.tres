@@ -7,14 +7,13 @@
 [resource]
 script = ExtResource("1_config")
 escena_enemigo = ExtResource("2_enemy")
-escena_enemigo_alternativo = ExtResource("3_enemy_ranged")
-probabilidad_alternativo = 0.15
+probabilidad_alternativo = 0.0
 nombre = "Primer contacto"
 cantidad_enemigos = 12
-intervalo_aparicion = 0.55
-rapidez_formacion = 2.0
-intervalo_disparo = 2.0
-velocidad_proyectil_rango = 500.0
-dano_proyectil_rango = 10.0
+intervalo_aparicion = 0.65
+rapidez_formacion = 1.6
+intervalo_disparo = 2.2
+velocidad_proyectil_rango = 400.0
+dano_proyectil_rango = 8.0
 puntos_por_enemigo = 100
 pausa_antes_de_la_siguiente = 5.0

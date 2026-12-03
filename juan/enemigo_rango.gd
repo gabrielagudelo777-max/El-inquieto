@@ -22,10 +22,23 @@ func _configurar_disparo_rango(intervalo: float, velocidad: float, dano: float) 
 	dano_proyectil_rango = maxf(dano, 1.0)
 
 
+func _aplicar_mejora_dano(multiplicador: float) -> void:
+	dano_proyectil_rango *= multiplicador
+
+
+func _aplicar_mejora_alcance(multiplicador: float) -> void:
+	distancia_maxima = minf(distancia_maxima * multiplicador, 620.0)
+	velocidad_proyectil_rango *= 1.08
+
+
+func _nombre_tipo_enemigo() -> String:
+	return "RANGO"
+
+
 func _ready() -> void:
 	super._ready()
 	if is_instance_valid(_sprite):
-		_sprite.modulate = Color(0.78, 0.88, 1.0)
+		_sprite.modulate = _color_de_mejora(Color(0.78, 0.88, 1.0))
 
 
 func _physics_process(delta: float) -> void:

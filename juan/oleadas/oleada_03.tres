@@ -1,20 +1,22 @@
-[gd_resource type="Resource" script_class="OleadaConfig" load_steps=4 format=3]
+[gd_resource type="Resource" script_class="OleadaConfig" load_steps=5 format=3]
 
 [ext_resource type="Script" path="res://juan/oleada_config.gd" id="1_config"]
 [ext_resource type="PackedScene" uid="uid://07difqjwrs8x" path="res://juan/enemigo_isometrico.tscn" id="2_enemy"]
 [ext_resource type="PackedScene" path="res://juan/enemigo_rango.tscn" id="3_enemy_ranged"]
+[ext_resource type="PackedScene" path="res://juan/enemigo_area.tscn" id="4_enemy_area"]
 
 [resource]
 script = ExtResource("1_config")
-escena_enemigo = ExtResource("2_enemy")
-escena_enemigo_alternativo = ExtResource("3_enemy_ranged")
-probabilidad_alternativo = 0.4
+escena_enemigo = ExtResource("4_enemy_area")
+probabilidad_alternativo = 0.0
+escena_enemigo_terciario = null
+probabilidad_terciario = 0.0
 nombre = "Fuego cruzado"
-cantidad_enemigos = 55
-intervalo_aparicion = 0.2
-rapidez_formacion = 3.5
-intervalo_disparo = 1.0
-velocidad_proyectil_rango = 600.0
-dano_proyectil_rango = 14.0
+cantidad_enemigos = 20
+intervalo_aparicion = 0.42
+rapidez_formacion = 2.1
+intervalo_disparo = 1.65
+velocidad_proyectil_rango = 430.0
+dano_proyectil_rango = 9.0
 puntos_por_enemigo = 120
 pausa_antes_de_la_siguiente = 6.0

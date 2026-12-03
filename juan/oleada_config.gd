@@ -27,7 +27,8 @@ class_name OleadaConfig
 @export_group("Refuerzos del jefe")
 @export var escena_refuerzo_cercano: PackedScene
 @export var escena_refuerzo_distancia: PackedScene
-@export_range(2.0, 30.0, 0.5) var intervalo_refuerzos_jefe: float = 10.0
+@export var escena_refuerzo_area: PackedScene
+@export_range(2.0, 30.0, 0.5) var intervalo_refuerzos_jefe: float = 8.0
 @export_range(1.0, 10.0, 0.05) var rapidez_refuerzos_jefe: float = 1.25
 @export_range(0.2, 20.0, 0.1) var intervalo_disparo_refuerzos_jefe: float = 3.2
 @export_range(100.0, 1200.0, 10.0) var velocidad_proyectil_refuerzos_jefe: float = 420.0

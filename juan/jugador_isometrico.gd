@@ -29,7 +29,7 @@ const MULTIPLICADOR_DANO_SUPER := 3
 @export var duracion_invulnerabilidad := 0.75
 @export var duracion_esquive := 0.18
 @export var enfriamiento_esquive := 0.75
-@export var intervalo_disparo := 0.28
+@export var intervalo_disparo := 0.32
 @export var dano_proyectil := 1
 @export var punto_reaparicion := Vector2(0.0, 210.0)
 
@@ -52,7 +52,7 @@ var _fila := 0
 var _muerto := false
 var _velocidad_base := 0.0
 var _velocidad_correr_base := 0.0
-var _intervalo_disparo_base := 0.28
+var _intervalo_disparo_base := 0.32
 var _dano_proyectil_base := 1
 var _mejora_activa: MejoraConfig
 var _aura_super: Line2D

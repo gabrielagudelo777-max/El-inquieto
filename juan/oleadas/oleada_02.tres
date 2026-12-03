@@ -6,15 +6,14 @@
 
 [resource]
 script = ExtResource("1_config")
-escena_enemigo = ExtResource("2_enemy")
-escena_enemigo_alternativo = ExtResource("3_enemy_ranged")
-probabilidad_alternativo = 0.25
+escena_enemigo = ExtResource("3_enemy_ranged")
+probabilidad_alternativo = 0.0
 nombre = "Avance coordinado"
-cantidad_enemigos = 30
-intervalo_aparicion = 0.3
-rapidez_formacion = 2.8
-intervalo_disparo = 1.4
-velocidad_proyectil_rango = 550.0
-dano_proyectil_rango = 12.0
+cantidad_enemigos = 16
+intervalo_aparicion = 0.45
+rapidez_formacion = 2.0
+intervalo_disparo = 1.8
+velocidad_proyectil_rango = 420.0
+dano_proyectil_rango = 9.0
 puntos_por_enemigo = 100
 pausa_antes_de_la_siguiente = 5.0

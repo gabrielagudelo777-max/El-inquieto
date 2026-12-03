@@ -35,7 +35,7 @@ const OLEADAS := [
 	"res://juan/oleadas/oleada_06_jefe.tres",
 ]
 const SALAS := ["ATRIO DE LAS CENIZAS", "GALERÍA CARMESÍ", "FOSO DEL ECLIPSE", "SANTUARIO DE BRASA", "PASAJE DE LOS ECOS", "SALA DEL VIGÍA"]
-const RADIO_SALA := 16
+const RADIO_SALA := 14
 const SEGUIMIENTO_CAMARA := 8.0
 
 var _suelo: TileMapLayer
@@ -242,14 +242,34 @@ func _crear_ruinas() -> void:
 		Vector2(-580, 290), Vector2(-720, 25),
 	]
 	for indice in posiciones_ruinas.size():
+		var obstaculo := StaticBody2D.new()
+		obstaculo.name = "RuinaConColision_%02d" % indice
+		obstaculo.position = posiciones_ruinas[indice]
+		obstaculo.collision_layer = 1
+		obstaculo.collision_mask = 1
+		obstaculo.add_to_group("obstaculos")
+		var colision := CollisionPolygon2D.new()
+		colision.name = "HuellaVisible"
+		colision.polygon = PackedVector2Array([
+			Vector2(-48, 55), Vector2(0, 31), Vector2(48, 55), Vector2(0, 79)
+		])
+		obstaculo.add_child(colision)
+		var borde_huella := Line2D.new()
+		borde_huella.name = "BordeDeColision"
+		borde_huella.points = _puntos_cerrados(colision.polygon)
+		borde_huella.width = 3.0
+		borde_huella.default_color = Color(0.55, 0.31, 0.20, 0.72)
+		borde_huella.position.y = -0.5
+		borde_huella.z_index = 2
+		obstaculo.add_child(borde_huella)
 		var ruina := Sprite2D.new()
 		ruina.texture = RUINAS[indice % RUINAS.size()]
-		ruina.position = posiciones_ruinas[indice]
 		ruina.scale = Vector2(0.64, 0.64) if indice % 3 == 0 else Vector2(0.52, 0.52)
 		ruina.flip_h = indice % 2 == 1
 		ruina.modulate = Color(0.82, 0.73, 0.63, 0.92)
 		ruina.z_index = -1
-		_entidades.add_child(ruina)
+		obstaculo.add_child(ruina)
+		_entidades.add_child(obstaculo)
 
 	var grieta_izquierda := Sprite2D.new()
 	grieta_izquierda.texture = GRIETA_ROJA
@@ -326,9 +346,9 @@ func _crear_obstaculos() -> void:
 
 func _crear_murossala() -> void:
 	var contorno := _puntos_cerrados(PackedVector2Array([
-		Vector2(0, -1016), Vector2(1016, -508), Vector2(2032, 0),
-		Vector2(1016, 508), Vector2(0, 1016), Vector2(-1016, 508),
-		Vector2(-2032, 0), Vector2(-1016, -508)
+		Vector2(0, -896), Vector2(896, -448), Vector2(1792, 0),
+		Vector2(896, 448), Vector2(0, 896), Vector2(-896, 448),
+		Vector2(-1792, 0), Vector2(-896, -448)
 	]))
 	var muro := Line2D.new()
 	muro.name = "MuroPerimetral"
@@ -583,6 +603,10 @@ func _aparecer_enemigo(
 	if _configuracion.es_jefe:
 		if es_jefe:
 			enemigo.scale = Vector2(1.7, 1.7)
+	if es_jefe and enemigo.has_method("aplicar_poderes_jefe"):
+		enemigo.call("aplicar_poderes_jefe")
+	elif enemigo.has_method("aplicar_mejora_aleatoria"):
+		enemigo.call("aplicar_mejora_aleatoria", randi_range(0, 3))
 
 	_entidades.add_child(enemigo)
 	if es_refuerzo:
@@ -601,6 +625,7 @@ func _crear_refuerzos_jefe() -> void:
 	var grupos := [
 		_configuracion.escena_refuerzo_cercano,
 		_configuracion.escena_refuerzo_distancia,
+		_configuracion.escena_refuerzo_area,
 	]
 	for escena in grupos:
 		if escena == null:

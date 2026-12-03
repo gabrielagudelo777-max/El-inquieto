@@ -1,22 +1,25 @@
 extends "res://juan/enemigo_isometrico.gd"
 class_name EnemigoArea
 
-const RADIO_ATAQUE := 190.0
-const TIEMPO_AVISO := 0.65
-const DISTANCIA_ATAQUE := 440.0
-const ENFRIAMIENTO_ATAQUE := 2.8
-const DANO_AREA := 28.0
+const RADIO_ATAQUE_BASE := 150.0
+const TIEMPO_AVISO := 0.95
+const DISTANCIA_ATAQUE := 360.0
+const ENFRIAMIENTO_ATAQUE := 7.5
+const DANO_AREA_BASE := 14.0
 
-var _enfriamiento_area := 2.0
+var _radio_ataque := RADIO_ATAQUE_BASE
+var _dano_area := DANO_AREA_BASE
+var _enfriamiento_area := ENFRIAMIENTO_ATAQUE
 var _aviso_restante := 0.0
 var _centro_ataque := Vector2.ZERO
 var _aviso: Node2D
+var _relleno_aviso: Polygon2D
 
 
 func _ready() -> void:
 	super._ready()
 	if is_instance_valid(_sprite):
-		_sprite.modulate = Color(1.0, 0.48, 0.22)
+		_sprite.modulate = _color_de_mejora(Color(1.0, 0.48, 0.22))
 
 
 func _physics_process(delta: float) -> void:
@@ -25,6 +28,7 @@ func _physics_process(delta: float) -> void:
 		return
 	if _director != null and _director.estado != DirectorCampana.Estado.COMBATE:
 		velocity = Vector2.ZERO
+		_cancelar_ataque()
 		return
 
 	_enfriamiento_area = maxf(_enfriamiento_area - delta, 0.0)
@@ -32,7 +36,11 @@ func _physics_process(delta: float) -> void:
 		_aviso_restante -= delta
 		velocity = Vector2.ZERO
 		if is_instance_valid(_aviso):
-			_aviso.scale = Vector2.ONE * (1.0 + (TIEMPO_AVISO - _aviso_restante) * 0.12)
+			var progreso := 1.0 - _aviso_restante / TIEMPO_AVISO
+			_aviso.scale = Vector2.ONE * lerpf(0.12, 1.0, progreso)
+			_aviso.rotation += delta * 1.9
+			if is_instance_valid(_relleno_aviso):
+				_relleno_aviso.color.a = 0.16 + absf(sin(progreso * TAU * 2.0)) * 0.2
 		if _aviso_restante <= 0.0:
 			_detonar_ataque()
 		return
@@ -57,40 +65,66 @@ func _physics_process(delta: float) -> void:
 
 func _iniciar_ataque() -> void:
 	_centro_ataque = _jugador.global_position
+	var contenedor := get_tree().get_first_node_in_group("contenedor_entidades")
+	if contenedor == null:
+		return
 	_aviso = Node2D.new()
 	_aviso.name = "AvisoAtaqueDeArea"
-	_aviso.position = _centro_ataque
+	_aviso.position = contenedor.to_local(_centro_ataque)
+	_aviso.scale = Vector2.ONE * 0.12
 	_aviso.z_index = 5
-	var relleno := Polygon2D.new()
-	relleno.polygon = _circulo(RADIO_ATAQUE, 32)
-	relleno.color = Color(1.0, 0.12, 0.04, 0.25)
-	_aviso.add_child(relleno)
+	_relleno_aviso = Polygon2D.new()
+	_relleno_aviso.name = "Relleno"
+	_relleno_aviso.polygon = _circulo(_radio_ataque, 40)
+	_relleno_aviso.color = Color(1.0, 0.12, 0.04, 0.25)
+	_aviso.add_child(_relleno_aviso)
 	var borde := Line2D.new()
-	borde.points = _circulo(RADIO_ATAQUE, 32, true)
-	borde.width = 5.0
+	borde.points = _circulo(_radio_ataque, 40, true)
+	borde.width = 7.0
 	borde.default_color = Color(1.0, 0.28, 0.08, 0.9)
 	_aviso.add_child(borde)
-	var contenedor := get_tree().get_first_node_in_group("contenedor_entidades")
-	if contenedor != null:
-		contenedor.add_child(_aviso)
-		_aviso_restante = TIEMPO_AVISO
-	else:
-		_aviso.queue_free()
-		_enfriamiento_area = 1.0
+	contenedor.add_child(_aviso)
+	_aviso_restante = TIEMPO_AVISO
 
 
 func _detonar_ataque() -> void:
+	var explosion := _aviso
+	_aviso = null
+	_relleno_aviso = null
+	if is_instance_valid(_jugador) and _jugador.global_position.distance_to(_centro_ataque) <= _radio_ataque:
+		_jugador.call("recibir_dano", _dano_area)
+	if is_instance_valid(explosion):
+		var tween := explosion.create_tween()
+		tween.tween_property(explosion, "scale", Vector2.ONE * 1.3, 0.16)
+		tween.parallel().tween_property(explosion, "modulate:a", 0.0, 0.16)
+		tween.tween_callback(explosion.queue_free)
+	_enfriamiento_area = ENFRIAMIENTO_ATAQUE
+
+
+func _aplicar_mejora_dano(multiplicador: float) -> void:
+	_dano_area *= multiplicador
+
+
+func _aplicar_mejora_alcance(multiplicador: float) -> void:
+	_radio_ataque *= multiplicador
+
+
+func _nombre_tipo_enemigo() -> String:
+	return "AREA"
+
+
+func _cancelar_ataque() -> void:
 	if is_instance_valid(_aviso):
 		_aviso.queue_free()
-	if is_instance_valid(_jugador) and _jugador.global_position.distance_to(_centro_ataque) <= RADIO_ATAQUE:
-		_jugador.call("recibir_dano", DANO_AREA)
-	_enfriamiento_area = ENFRIAMIENTO_ATAQUE
+	_aviso = null
+	_relleno_aviso = null
+	_aviso_restante = 0.0
 
 
 func _circulo(radio: float, lados: int, cerrar: bool = false) -> PackedVector2Array:
 	var puntos := PackedVector2Array()
-	for i in lados:
-		var angulo := TAU * float(i) / float(lados)
+	for indice in lados:
+		var angulo := TAU * float(indice) / float(lados)
 		puntos.append(Vector2(cos(angulo), sin(angulo)) * radio)
 	if cerrar:
 		puntos.append(puntos[0])

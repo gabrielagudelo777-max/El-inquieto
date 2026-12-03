@@ -20,4 +20,6 @@ Videojuego arcade para PC desarrollado con Godot 4.7.2. La partida activa es una
 
 El flujo jugable actual usa seis oleadas en una misma arena. El vertical slice planificado migrará a cuatro salas y tres elecciones de mejora antes del jefe final; esa migración todavía no está implementada.
 
+Las cinco primeras oleadas presentan enemigos normales (12), de rango (16), de área (20) y luego combinaciones de los tres (24 y 28). Desde que aparece, cada enemigo recibe una mejora aleatoria visible en su rótulo: rapidez, daño, vida o alcance. El jefe final reúne esos cuatro rasgos y alterna misiles guiados y bombardeos avisados; también llega con escoltas cercanas, de rango y de área. Las oleadas 2 a 5 suben gradualmente en cantidad, ritmo de aparición y velocidad de ataque.
+
 La escena inicial configurada es `escenas/main_menu.tscn`; `main.tscn` instancia `juan/arena_isometrica.tscn`. `juan/escenario_plaza.tscn` es un prototipo 3D separado y no se carga en la partida activa.

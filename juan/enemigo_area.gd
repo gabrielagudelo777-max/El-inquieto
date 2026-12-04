@@ -23,6 +23,9 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if _procesar_aturdimiento(delta):
+		_cancelar_ataque()
+		return
 	if not is_instance_valid(_jugador):
 		_jugador = get_tree().get_first_node_in_group("jugador") as CharacterBody2D
 		return

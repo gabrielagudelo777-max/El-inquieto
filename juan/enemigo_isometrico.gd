@@ -37,6 +37,8 @@ var _misiles_jefe_disparados := 0
 var _tipo_mejora := -1
 var _multiplicador_dano := 1.0
 var _alcance_contacto := 42.0
+var _tiempo_aturdido := 0.0
+var _color_sprite_antes_aturdir := Color.WHITE
 
 
 func configurar(
@@ -82,6 +84,8 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if _procesar_aturdimiento(delta):
+		return
 	_tiempo_ataque = maxf(_tiempo_ataque - delta, 0.0)
 	_enfriamiento_misil_jefe = maxf(_enfriamiento_misil_jefe - delta, 0.0)
 	if not is_instance_valid(_jugador):
@@ -190,6 +194,27 @@ func _aplicar_mejora_dano(_multiplicador: float) -> void:
 
 func _aplicar_mejora_alcance(_multiplicador: float) -> void:
 	pass
+
+
+func aturdir(duracion: float) -> void:
+	if duracion <= 0.0 or _derrotado:
+		return
+	if _tiempo_aturdido <= 0.0 and is_instance_valid(_sprite):
+		_color_sprite_antes_aturdir = _sprite.modulate
+	_tiempo_aturdido = maxf(_tiempo_aturdido, duracion)
+	velocity = Vector2.ZERO
+	if is_instance_valid(_sprite):
+		_sprite.modulate = Color(0.45, 0.85, 1.0)
+
+
+func _procesar_aturdimiento(delta: float) -> bool:
+	if _tiempo_aturdido <= 0.0:
+		return false
+	_tiempo_aturdido = maxf(_tiempo_aturdido - delta, 0.0)
+	velocity = Vector2.ZERO
+	if is_instance_valid(_sprite):
+		_sprite.modulate = Color(0.45, 0.85, 1.0) if _tiempo_aturdido > 0.0 else _color_sprite_antes_aturdir
+	return true
 
 
 func recibir_dano(cantidad: int = 1) -> void:

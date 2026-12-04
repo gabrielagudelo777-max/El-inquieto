@@ -73,7 +73,6 @@ func _ready() -> void:
 	_crear_entorno()
 	_crear_murossala()
 	_crear_ruinas()
-	_crear_obstaculos()
 	_crear_nucleo()
 	_crear_portal()
 	_crear_pilares_y_braseros()
@@ -236,14 +235,12 @@ func _crear_ruinas() -> void:
 	_entidades.add_child(circulo)
 
 	var posiciones_ruinas := [
-		Vector2(-660, -235), Vector2(-455, -385), Vector2(-180, -470),
-		Vector2(255, -445), Vector2(585, -310), Vector2(700, -35),
-		Vector2(555, 290), Vector2(215, 435), Vector2(-210, 448),
-		Vector2(-580, 290), Vector2(-720, 25),
+		Vector2(-760, -320), Vector2(0, -570), Vector2(760, -320),
+		Vector2(-760, 320), Vector2(0, 570), Vector2(760, 320),
 	]
 	for indice in posiciones_ruinas.size():
 		var obstaculo := StaticBody2D.new()
-		obstaculo.name = "RuinaConColision_%02d" % indice
+		obstaculo.name = "RuinaDeCobertura_%02d" % indice
 		obstaculo.position = posiciones_ruinas[indice]
 		obstaculo.collision_layer = 1
 		obstaculo.collision_mask = 1
@@ -254,17 +251,23 @@ func _crear_ruinas() -> void:
 			Vector2(-48, 55), Vector2(0, 31), Vector2(48, 55), Vector2(0, 79)
 		])
 		obstaculo.add_child(colision)
+		var huella := Polygon2D.new()
+		huella.name = "HuellaVisible"
+		huella.polygon = colision.polygon
+		huella.color = Color(0.34, 0.14, 0.08, 0.46)
+		huella.z_index = 1
+		obstaculo.add_child(huella)
 		var borde_huella := Line2D.new()
 		borde_huella.name = "BordeDeColision"
 		borde_huella.points = _puntos_cerrados(colision.polygon)
-		borde_huella.width = 3.0
-		borde_huella.default_color = Color(0.55, 0.31, 0.20, 0.72)
+		borde_huella.width = 4.0
+		borde_huella.default_color = Color(0.92, 0.52, 0.24, 0.94)
 		borde_huella.position.y = -0.5
-		borde_huella.z_index = 2
+		borde_huella.z_index = 3
 		obstaculo.add_child(borde_huella)
 		var ruina := Sprite2D.new()
 		ruina.texture = RUINAS[indice % RUINAS.size()]
-		ruina.scale = Vector2(0.64, 0.64) if indice % 3 == 0 else Vector2(0.52, 0.52)
+		ruina.scale = Vector2(0.58, 0.58) if indice % 2 == 0 else Vector2(0.52, 0.52)
 		ruina.flip_h = indice % 2 == 1
 		ruina.modulate = Color(0.82, 0.73, 0.63, 0.92)
 		ruina.z_index = -1
@@ -273,7 +276,7 @@ func _crear_ruinas() -> void:
 
 	var grieta_izquierda := Sprite2D.new()
 	grieta_izquierda.texture = GRIETA_ROJA
-	grieta_izquierda.position = Vector2(-690, 80)
+	grieta_izquierda.position = Vector2(-980, 0)
 	grieta_izquierda.scale = Vector2(0.58, 0.58)
 	grieta_izquierda.modulate = Color(0.75, 0.45, 0.34, 0.7)
 	grieta_izquierda.z_index = -3
@@ -281,7 +284,7 @@ func _crear_ruinas() -> void:
 
 	var grieta_derecha := Sprite2D.new()
 	grieta_derecha.texture = GRIETA_ROJA
-	grieta_derecha.position = Vector2(670, -95)
+	grieta_derecha.position = Vector2(980, 0)
 	grieta_derecha.scale = Vector2(0.52, 0.52)
 	grieta_derecha.modulate = Color(0.72, 0.43, 0.35, 0.62)
 	grieta_derecha.z_index = -3
@@ -290,7 +293,7 @@ func _crear_ruinas() -> void:
 	var altar := Sprite2D.new()
 	altar.name = "MarcaAntigua"
 	altar.texture = ALTAR_TINTA
-	altar.position = Vector2(-435, -230)
+	altar.position = Vector2(0, 760)
 	altar.scale = Vector2(0.34, 0.34)
 	altar.modulate = Color(0.72, 0.64, 0.50, 0.38)
 	altar.z_index = -2
@@ -299,50 +302,11 @@ func _crear_ruinas() -> void:
 	var restos := Sprite2D.new()
 	restos.name = "RestosAntiguos"
 	restos.texture = RESTOS_TINTA
-	restos.position = Vector2(460, 175)
+	restos.position = Vector2(0, -760)
 	restos.scale = Vector2(0.50, 0.50)
 	restos.modulate = Color(0.80, 0.72, 0.60, 0.78)
 	restos.z_index = -1
 	_entidades.add_child(restos)
-
-
-func _crear_obstaculos() -> void:
-	var posiciones: Array[Vector2] = [
-		Vector2(-600, -80),
-		Vector2(600, 80),
-		Vector2(-1000, -130),
-		Vector2(1000, 130),
-		Vector2(0, -500),
-		Vector2(0, 500),
-	]
-
-	for indice in posiciones.size():
-		var obstaculo := StaticBody2D.new()
-		obstaculo.name = "Escombro_%02d" % indice
-		obstaculo.position = posiciones[indice]
-		obstaculo.collision_layer = 1
-		obstaculo.collision_mask = 1
-		obstaculo.add_to_group("obstaculos")
-
-		var colision := CollisionPolygon2D.new()
-		colision.name = "ColisionBase"
-		colision.polygon = PackedVector2Array([
-			Vector2(-42, 0),
-			Vector2(0, -22),
-			Vector2(42, 0),
-			Vector2(0, 22),
-		])
-		obstaculo.add_child(colision)
-
-		var visual := Sprite2D.new()
-		visual.texture = RUINAS[indice % RUINAS.size()]
-		visual.position = Vector2(0, -24)
-		visual.scale = Vector2(0.30, 0.30)
-		visual.modulate = Color(0.82, 0.73, 0.63, 0.92)
-		visual.z_index = 1
-		obstaculo.add_child(visual)
-		_entidades.add_child(obstaculo)
-
 
 func _crear_murossala() -> void:
 	var contorno := _puntos_cerrados(PackedVector2Array([
@@ -379,8 +343,15 @@ func _crear_portal() -> void:
 	puerta.collision_layer = 1
 	puerta.collision_mask = 1
 	var base := CollisionPolygon2D.new()
-	base.polygon = PackedVector2Array([Vector2(-190, 0), Vector2(0, -48), Vector2(190, 0), Vector2(0, 48)])
+	base.polygon = PackedVector2Array([Vector2(-110, 0), Vector2(0, -30), Vector2(110, 0), Vector2(0, 30)])
 	puerta.add_child(base)
+	var borde_base := Line2D.new()
+	borde_base.name = "HuellaVisible"
+	borde_base.points = _puntos_cerrados(base.polygon)
+	borde_base.width = 4.0
+	borde_base.default_color = Color(0.92, 0.52, 0.24, 0.94)
+	borde_base.z_index = 3
+	puerta.add_child(borde_base)
 	var energia := Polygon2D.new()
 	energia.position = Vector2(0, -105)
 	energia.polygon = PackedVector2Array([Vector2(-48, 34), Vector2(-48, -28), Vector2(-24, -63), Vector2(0, -78), Vector2(24, -63), Vector2(48, -28), Vector2(48, 34)])
@@ -401,10 +372,17 @@ func _crear_portal() -> void:
 
 
 func _crear_pilares_y_braseros() -> void:
-	var posiciones := [Vector2(-370, -195), Vector2(345, -205), Vector2(-330, 190), Vector2(390, 165)]
-	for indice in posiciones.size():
-		_crear_pilar(posiciones[indice], Color(0.62, 0.90, 0.34) if indice % 2 == 0 else Color(1.0, 0.46, 0.20))
-		_crear_brasero(posiciones[indice] + Vector2(0, 72), Color(1.0, 0.48, 0.20))
+	var posiciones_pilares := [
+		Vector2(-420, -160), Vector2(420, -160),
+		Vector2(-420, 160), Vector2(420, 160),
+	]
+	var posiciones_braseros := [
+		Vector2(-1010, -235), Vector2(1010, -235),
+		Vector2(-1010, 235), Vector2(1010, 235),
+	]
+	for indice in posiciones_pilares.size():
+		_crear_pilar(posiciones_pilares[indice], Color(0.62, 0.90, 0.34) if indice % 2 == 0 else Color(1.0, 0.46, 0.20))
+		_crear_brasero(posiciones_braseros[indice], Color(1.0, 0.48, 0.20))
 
 
 func _crear_pilar(posicion: Vector2, color_nucleo: Color) -> void:

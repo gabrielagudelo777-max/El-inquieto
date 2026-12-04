@@ -38,6 +38,8 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if _procesar_aturdimiento(delta):
+		return
 	_enfriamiento_rango = maxf(_enfriamiento_rango - delta, 0.0)
 
 	if not is_instance_valid(_jugador):

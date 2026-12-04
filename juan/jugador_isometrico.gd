@@ -11,8 +11,9 @@ const CUADROS_CAMINATA := 4
 const INTERVALO_ANIMACION := 0.14
 # Parámetros del ataque de área (Q): estallido cercano con enfriamiento fijo.
 const RADIO_ATAQUE_AREA := 270.0
-const DANO_ATAQUE_AREA := 5
-const RECARGA_ATAQUE_AREA := 7.0
+const DANO_ATAQUE_AREA := 3
+const DURACION_ATURDIMIENTO_AREA := 0.7
+const RECARGA_ATAQUE_AREA := 10.0
 # Parámetros del súper (E): se carga al derrotar enemigos y potencia al jugador.
 const RADIO_SUPER := 390.0
 const DANO_SUPER := 15
@@ -278,7 +279,7 @@ func _disparar() -> void:
 func _activar_ataque_area() -> void:
 	_recarga_ataque_area = RECARGA_ATAQUE_AREA
 	_dibujar_explosion(RADIO_ATAQUE_AREA, Color(1.0, 0.34, 0.12, 0.9), 0.32)
-	_danar_en_radio(RADIO_ATAQUE_AREA, DANO_ATAQUE_AREA)
+	_danar_en_radio(RADIO_ATAQUE_AREA, DANO_ATAQUE_AREA, DURACION_ATURDIMIENTO_AREA)
 	habilidades_cambiadas.emit(_recarga_ataque_area, _carga_super, _tiempo_super)
 
 
@@ -292,12 +293,14 @@ func _activar_super() -> void:
 	habilidades_cambiadas.emit(_recarga_ataque_area, _carga_super, _tiempo_super)
 
 
-func _danar_en_radio(radio: float, dano: int) -> void:
+func _danar_en_radio(radio: float, dano: int, duracion_aturdimiento: float = 0.0) -> void:
 	for enemigo in get_tree().get_nodes_in_group("enemigos"):
 		if not is_instance_valid(enemigo) or not enemigo.has_method("recibir_dano"):
 			continue
 		if global_position.distance_to(enemigo.global_position) <= radio:
 			enemigo.call("recibir_dano", dano)
+			if duracion_aturdimiento > 0.0 and enemigo.has_method("aturdir"):
+				enemigo.call("aturdir", duracion_aturdimiento)
 
 
 ## Suma carga al súper al derrotar enemigos. No acumula mientras el súper está activo.

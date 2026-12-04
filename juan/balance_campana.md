@@ -47,4 +47,4 @@ El jefe comienza con enemigos normales, de rango y de área como escolta. Los re
 | Q | Estallido rúnico | Daño de área en un radio de 270; recarga de 7 s. |
 | E | Furia del Inquieto | Se carga al derrotar enemigos; causa daño de área, otorga invulnerabilidad y potencia velocidad y disparo durante 5 s. |
 
-El HUD muestra la recarga de Q y la carga/tiempo activo de E. Shift corre y M activa el dash.
+El HUD muestra la recarga de Q y la carga/tiempo activo de E. Shift corre, Espacio activa el dash y el clic izquierdo dispara.

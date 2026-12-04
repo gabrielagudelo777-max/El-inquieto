@@ -375,10 +375,10 @@ theme_override_colors/font_color = Color(0.91, 0.86, 0.77, 1)
 theme_override_font_sizes/font_size = 18
 text = "MOVERSE  ·  WASD / FLECHAS
 CORRER  ·  SHIFT
-DISPARAR  ·  ESPACIO
+DISPARAR  ·  CLIC IZQUIERDO
 ATAQUE DE ÁREA  ·  Q (RECARGA 7 s)
 SÚPER  ·  E (CARGA AL ELIMINAR)
-DASH  ·  M
+DASH  ·  ESPACIO
 PAUSA  ·  ESC"
 horizontal_alignment = 1
 vertical_alignment = 1
